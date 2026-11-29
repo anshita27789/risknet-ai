@@ -1,19 +1,51 @@
-# RiskNet AI
+# RiskNet AI — Payment Risk Intelligence Platform
 
-RiskNet AI is a project repository by Anshita Nautiyal.
+RiskNet AI is a full-stack payment-risk intelligence platform designed to help analysts investigate coordinated abuse rather than evaluate each transaction in isolation.
 
-## Project files
+## Key capabilities
 
-The repository currently contains the project bundle in ZIP format:
+- Transaction intelligence dashboard with searchable transactions and risk filters.
+- Risk scoring using signals such as amount deviation, account age, velocity, failed attempts, device/IP reuse, location changes, merchant risk and network risk.
+- Relationship graph connecting users, devices, IP addresses, merchants, payment clusters and transactions.
+- Deterministic policy decisions: **APPROVE**, **STEP-UP**, **MANUAL REVIEW** or **DECLINE**.
+- Evidence-grounded AI investigator that explains findings; it does not make the final payment decision.
+- Attack and policy simulators for exploring fraud-detection and customer-friction trade-offs.
+- Python dataset generation and scikit-learn model evaluation workflows.
 
-- `risknet-ai-github.zip`
-- `GHdtCuqTSsOyxAbC (1).zip`
+## Technology
 
-Both files currently point to the same stored Git object. Extract the archive to inspect the source files and run instructions.
+- **Frontend:** React, TypeScript, Vite
+- **Backend:** Node.js, Express, tRPC
+- **Database:** MySQL with Drizzle ORM
+- **ML/data:** Python, pandas, NumPy, scikit-learn
+- **UI:** Tailwind CSS and reusable React components
 
-## About this repository
+## Run locally
 
-This README is intentionally limited to details visible in the repository. The framework, features, setup commands and model or service integrations should be documented after reviewing the extracted project source, rather than guessed.
+Requirements: Node.js 20+, pnpm, and Python 3.11+ for the ML scripts.
+
+```bash
+pnpm install
+pnpm dev
+```
+
+Useful scripts:
+
+```bash
+pnpm check
+pnpm test
+pnpm build
+```
+
+For the ML workflow, install the Python dependencies from `requirements.txt` and follow the scripts and data-generation instructions in the source archive.
+
+## Repository contents
+
+The complete project source is currently stored in the `risknet-ai-github.zip` archive in this repository. Extract it before running the project. The repository also contains a duplicate archive with the same Git object; it can be cleaned up later once the canonical archive is confirmed.
+
+## Decision boundary
+
+The AI investigator is explanatory only. Final payment actions are produced by the deterministic policy engine, keeping authorization decisions auditable and separate from generated narratives.
 
 ## Author
 
